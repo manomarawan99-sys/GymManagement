@@ -32,7 +32,10 @@ namespace GymManagement.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("JoinDate")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateOnly>("DateOfBirth")
                         .HasColumnType("date");
@@ -47,11 +50,8 @@ namespace GymManagement.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .ValueGeneratedOnAdd()
                         .HasMaxLength(50)
-                        .HasColumnType("varchar")
-                        .HasColumnName("JoinDate")
-                        .HasDefaultValueSql("GETDATE()");
+                        .HasColumnType("varchar");
 
                     b.Property<string>("Phone")
                         .IsRequired()
@@ -227,7 +227,10 @@ namespace GymManagement.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasColumnName("HireDate")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateOnly>("DateOfBirth")
                         .HasColumnType("date");
@@ -242,11 +245,8 @@ namespace GymManagement.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .ValueGeneratedOnAdd()
                         .HasMaxLength(50)
-                        .HasColumnType("varchar")
-                        .HasColumnName("HireDate")
-                        .HasDefaultValueSql("GETDATE()");
+                        .HasColumnType("varchar");
 
                     b.Property<string>("Phone")
                         .IsRequired()

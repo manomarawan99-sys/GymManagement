@@ -13,7 +13,7 @@ namespace GYM01.Configurations
     {
         public new void Configure(EntityTypeBuilder<Trainer> builder)
         {
-            builder.Property(X => X.Name)
+            builder.Property(X => X.CreatedAt)
                    .HasColumnName("HireDate")
                    .HasDefaultValueSql("GETDATE()");
 

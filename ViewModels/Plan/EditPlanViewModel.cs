@@ -12,8 +12,8 @@ namespace GymManagement.ViewModels.Plan
         [Display(Name = "Price (EGP)")]
         public decimal Price { get; set; }
 
-        [Range (1 , 365)]
-        //public int DurationDays { get; set; }
+        [Range (1 , 365 , ErrorMessage = "Duration Must Between 1 and 365 days")]
+        [Required(ErrorMessage ="Duration is Required")]
         public int DurationDays { get; set; }
     }
 }
