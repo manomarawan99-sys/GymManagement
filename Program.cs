@@ -1,6 +1,9 @@
 using GYM01.Contexts;
+using GymManagement.Profiles;
 using GymManagement.Reposotieres.Classes;
 using GymManagement.Reposotieres.Interfaces;
+using GymManagement.Services.Classes;
+using GymManagement.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 
@@ -18,6 +21,15 @@ namespace GymManagement
 
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+
+
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddAutoMapper(o =>
+            {
+                o.AddProfile(new MappingProfile());
+            });
 
             builder.Services.AddDbContext<GymDbContext>(Options =>
             {
