@@ -19,26 +19,31 @@ namespace GymManagement
             // Service Registeration
             builder.Services.AddControllersWithViews();
 
-            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
-            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
-            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
-
-
-            builder.Services.AddScoped<IPlanService, PlanService>();
-            builder.Services.AddScoped<IMemberService, MemberService>();
-            builder.Services.AddAutoMapper(o =>
-            {
-                o.AddProfile(new MappingProfile());
-            });
-
             builder.Services.AddDbContext<GymDbContext>(Options =>
             {
                 Options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
                 //Options.UseSqlServer(builder.Configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
                 //Options.UseSqlServer(builder.Configuration["ConnectionStrings : DefaultConnection"]);
             });
+            builder.Services.AddAutoMapper(o =>
+            {
+                o.AddProfile(new MappingProfile());
+            });
+            builder.Services.AddScoped(typeof(IGenaricRepository<>), typeof(GenaricRepository<>));
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+            builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+
+            builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
 
             var app = builder.Build();
+
+            app.MigrateandSeed();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

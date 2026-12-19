@@ -9,14 +9,14 @@ namespace GymManagement.Services.Classes
 {
     public class MemberService : IMemberService
     {
-        private readonly IMemberRepository memberRepo;
+        private readonly IGenaricRepository<Member> memberRepo;
         private readonly IMapper mapper;
-        private readonly IMembershipRepository membershipRepo;
+        private readonly IGenaricRepository<MemberShip> membershipRepo;
 
         // Inject MemberRepository From The Container
         // Inject AutoMapper From The Container
         // Inject MembershipRepo
-        public MemberService(IMemberRepository memberRepo , IMapper mapper , IMembershipRepository membershipRepo)
+        public MemberService(IGenaricRepository<Member> memberRepo , IMapper mapper , IGenaricRepository<MemberShip> membershipRepo)
         {
             this.memberRepo = memberRepo;
             this.mapper = mapper;
@@ -54,9 +54,9 @@ namespace GymManagement.Services.Classes
         public async Task<bool> AddAsync(CreateMemberViewModel createMember, CancellationToken ct = default)
         {
             // Check Email & Phone Existed Or Not
-            if (await memberRepo.CheckEmailPhoneAsync(M => M.Email == createMember.Email)) 
+            if (await memberRepo.AnyAsync(M => M.Email == createMember.Email)) 
                 return false;
-            if (await memberRepo.CheckEmailPhoneAsync(M => M.Phone == createMember.Phone)) 
+            if (await memberRepo.AnyAsync(M => M.Phone == createMember.Phone)) 
                 return false;
             // Create Member
             // CreateMemberViewModel -> Member
@@ -81,9 +81,9 @@ namespace GymManagement.Services.Classes
                 if (member is null) return false;
 
             // Check Email , Phone Unique
-            if (await memberRepo.CheckEmailPhoneAsync(M => M.Email == updateMember.Email && M.Id != id , ct)) 
+            if (await memberRepo.AnyAsync(M => M.Email == updateMember.Email && M.Id != id , ct)) 
                 return false;
-            if (await memberRepo.CheckEmailPhoneAsync(M => M.Phone == updateMember.Phone && M.Id != id , ct)) 
+            if (await memberRepo.AnyAsync(M => M.Phone == updateMember.Phone && M.Id != id , ct)) 
                 return false;
 
             // Update
